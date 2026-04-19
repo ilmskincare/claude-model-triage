@@ -1,0 +1,65 @@
+GMAIL CLEANUP TOOL - SETUP GUIDE
+=================================
+
+STEP 1 — Enable Gmail API (one-time, ~5 minutes)
+-------------------------------------------------
+1. Go to: https://console.cloud.google.com/
+2. Create a new project (call it "Gmail Cleanup" or anything)
+3. Search for "Gmail API" → Enable it
+4. Go to "Credentials" → "Create Credentials" → "OAuth 2.0 Client ID"
+5. Application type: Desktop app
+6. Download the JSON file → rename it to: credentials.json
+7. Put credentials.json in the same folder as gmail_cleanup.py
+
+
+STEP 2 — Install Python dependencies
+-------------------------------------
+  pip install -r requirements.txt
+
+
+STEP 3 — Run a dry run first (no changes made)
+------------------------------------------------
+  python gmail_cleanup.py --dry-run
+
+This will show you how many emails would be moved in each category.
+Nothing is changed until you remove --dry-run.
+
+
+STEP 4 — Run the real cleanup
+------------------------------
+  python gmail_cleanup.py
+
+A browser window will open asking you to log into Google and grant access.
+After that it will:
+  - Scan all 30,000+ emails
+  - Label them: Shopping / Newsletters / Notifications / Social / Finance / Travel
+  - Archive them out of your inbox
+  - Create server-side Gmail filters so future mail is auto-filed
+
+
+OPTIONS
+-------
+  --dry-run          Preview only, no changes
+  --no-filters       Skip creating Gmail filters (just do the one-off cleanup)
+  --category NAME    Only process one category, e.g: --category Shopping
+
+
+WHAT IT CREATES IN GMAIL
+-------------------------
+Labels (visible in left sidebar):
+  Shopping      - order confirmations, receipts, tracking
+  Newsletters   - anything with an unsubscribe link
+  Notifications - alerts, logins, verification codes
+  Social        - Facebook, Twitter, LinkedIn, GitHub etc
+  Finance       - bank statements, payment confirmations
+  Travel        - flights, hotel bookings, train tickets
+
+Server-side filters (so it stays clean automatically):
+  Any new email matching those patterns skips your inbox and gets labelled.
+
+
+PRIVACY NOTE
+------------
+This script runs entirely on your computer. Your emails never leave Google's
+servers — the script talks directly to the Gmail API using your own credentials.
+credentials.json and token.pickle are local to your machine only.
