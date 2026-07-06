@@ -1,0 +1,18 @@
+{
+	"$schema": "https://apify.com/schemas/v1/actor.ide.json",
+	"actorSpecification": 1,
+	"name": "apify-scraper",
+	"title": "Project Cheerio Crawler Javascript",
+	"description": "Crawlee and Cheerio project in javascript.",
+	"version": "0.0",
+	"meta": {
+		"templateId": "js-crawlee-cheerio",
+		"generatedBy": "Claude Code"
+	},
+	"input": "./input_schema.json",
+	"output": "./output_schema.json",
+	"storages": {
+		"dataset": "./dataset_schema.json"
+	},
+	"dockerfile": "../Dockerfile"
+}
