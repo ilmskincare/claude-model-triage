@@ -1,9 +1,15 @@
-name: CI
+name: apify-scraper CI
 
 on:
     pull_request:
+        paths: [apify-scraper/**]
     push:
         branches: [main, master]
+        paths: [apify-scraper/**]
+
+defaults:
+    run:
+        working-directory: apify-scraper
 
 jobs:
     test:
@@ -14,5 +20,6 @@ jobs:
               with:
                   node-version: 24
                   cache: npm
+                  cache-dependency-path: apify-scraper/package-lock.json
             - run: npm ci
             - run: npm test
